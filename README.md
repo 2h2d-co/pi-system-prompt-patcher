@@ -169,6 +169,14 @@ the same Pi version to test that executable. `scripts/test-live.ts` reads the
 Anthropic token through the repository Pi's `pi auth print-bearer-token`. Each CLI
 subprocess resolves its own package directory.
 
+Every live test reports its measured usage as a test diagnostic, also when it fails: requests and
+input, cache-write, cache-read, and output tokens per provider and model, with the cost Pi records
+for them. That covers every response, compaction summary, and usage entry in the test's Pi
+session. The run ends with totals per model and the cost per provider. Pi prices the requests
+at its catalog rates unless the provider reports a billed cost. Pi's `anthropic` provider with a
+Claude subscription login is not billed per token, so its figure is what the same requests would
+cost at API prices.
+
 ## Try locally
 
 ```bash
