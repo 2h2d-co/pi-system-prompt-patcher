@@ -40,12 +40,14 @@ for (const supportsMidConvoSystemMessages of [false, true]) {
       allowModelNetwork: false,
     });
     await runtime.setRuntimeApiKey("anthropic", "synthetic-test-key");
-    const baseModel = runtime.getModel("anthropic", "claude-sonnet-4-5");
+    const baseModel = runtime.getModel("anthropic", "claude-sonnet-5-5");
     assert.ok(baseModel);
     const model = {
       ...baseModel,
       baseUrl: "https://example.invalid",
-      compat: { ...baseModel.compat, supportsMidConvoSystemMessages },
+      // Fixed flags keep the system-message count independent of the catalog: with
+      // supportsMidConvoEffort, Pi also inserts thinking-level system messages.
+      compat: { supportsStrictTools: true, supportsMidConvoSystemMessages },
     };
     const ctx: PromptPatcherContext = {
       model,
