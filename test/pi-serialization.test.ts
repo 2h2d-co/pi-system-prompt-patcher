@@ -40,7 +40,7 @@ for (const supportsMidConvoSystemMessages of [false, true]) {
       allowModelNetwork: false,
     });
     await runtime.setRuntimeApiKey("anthropic", "synthetic-test-key");
-    const baseModel = runtime.getModel("anthropic", "claude-sonnet-5-5");
+    const baseModel = runtime.getModel("anthropic", "claude-sonnet-5-6");
     assert.ok(baseModel);
     const model = {
       ...baseModel,
