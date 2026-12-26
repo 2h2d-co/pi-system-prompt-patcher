@@ -116,7 +116,9 @@ function harness(t: TestContext, scenario: Scenario): Harness {
           const contents = archives.length === 0 ? candidate : (scenario.rebuild ?? candidate);
           writeFileSync(archive, contents);
           archives.push(archive);
-          stdout = JSON.stringify([{ name: packageName, version, filename, files }]);
+          stdout = JSON.stringify({
+            [packageName]: { name: packageName, version, filename, files },
+          });
         } else if (verb === "run") {
           assert.deepEqual(args.slice(2), ["test:live"]);
           liveEnv = options.env;

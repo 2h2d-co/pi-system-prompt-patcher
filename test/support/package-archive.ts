@@ -41,7 +41,10 @@ export async function packageArchive(
     { cwd: root, encoding: "utf8" },
   );
   const parsed: unknown = JSON.parse(output);
-  const filename = Array.isArray(parsed) && parsed.length === 1 ? packedFilename(parsed[0]) : "";
+  // npm 12 keys the result by package name.
+  const packages: unknown[] =
+    typeof parsed === "object" && parsed !== null ? Object.values(parsed) : [];
+  const filename = packages.length === 1 ? packedFilename(packages[0]) : "";
   if (filename.length === 0) {
     throw new Error("npm pack did not report exactly one package.");
   }
